@@ -1,0 +1,25 @@
+{
+  "name": "Grub Hall Tycoon",
+  "short_name": "Grub Hall",
+  "description": "Build a whole building of restaurants: hire chefs and servers, upgrade every track to level 100, spin gumball machines for collectible characters, and prestige for Golden Stars.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#f8e8ca",
+  "theme_color": "#7c4523",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
