@@ -124,7 +124,6 @@
   .trioRole { font-size:10px; font-weight:700; color:#8a5a33; line-height:1.3; }
   .trioBoost { font-size:10.5px; line-height:1.25; font-weight:900; color:#28501f; }
   .pips { letter-spacing:2px; font-size:11px; color:#c9851d; }
-  @media (orientation:portrait) { #rotate { display:flex; } }
 
   .master-step { background:linear-gradient(180deg,#ffe066,#f6b73c) !important; color:#4a2c00 !important;
     border:2px solid #fff3b0; box-shadow:0 0 0 2px #a86a12, 0 2px 8px rgba(0,0,0,.35); }
@@ -190,38 +189,38 @@
   .roadRow.next .rBadge { background:#ffd66e; color:#633d0c; border-color:#dd8f22; }
 
   /* ===== Step 11: polish + phone feel ===== */
-  #topbar { height:calc(38px + env(safe-area-inset-top));
-    padding-top:env(safe-area-inset-top);
-    padding-left:max(12px, env(safe-area-inset-left));
-    padding-right:max(12px, env(safe-area-inset-right)); }
-  #panel { top:calc(38px + env(safe-area-inset-top));
-    bottom:env(safe-area-inset-bottom);
+  #topbar { height:calc(38px + var(--sat));
+    padding-top:var(--sat);
+    padding-left:max(12px, var(--sal));
+    padding-right:max(12px, var(--sar)); }
+  #panel { top:calc(38px + var(--sat));
+    bottom:var(--sab);
     width:min(340px, 82vw); }
   #panelHead { padding:6px 10px 2px; gap:6px; }
   #buyToggle button { min-height:44px; min-width:48px; padding:4px 10px; }
   #panelClose { min-height:44px; min-width:64px; }
-  #cards { padding:2px 10px calc(8px + env(safe-area-inset-bottom)); }
+  #cards { padding:2px 10px calc(8px + var(--sab)); }
   .card { padding:7px; gap:4px; }
   .card .ceffect { padding:6px 8px; }
   .card button { min-height:46px; }
   .goalRow button { min-height:44px; padding:7px 12px; }
-  #metaBtns { left:max(10px, env(safe-area-inset-left));
-    top:calc(86px + env(safe-area-inset-top)); flex-wrap:wrap;
+  #metaBtns { left:max(10px, var(--sal));
+    top:calc(86px + var(--sat)); flex-wrap:wrap;
     max-width:calc(100vw - 20px); }
   #metaBtns button { min-height:44px; padding:7px 13px; }
-  #jumps { right:max(10px, env(safe-area-inset-right));
-    bottom:max(10px, env(safe-area-inset-bottom)); }
+  #jumps { right:max(10px, var(--sar));
+    bottom:max(10px, var(--sab)); }
   #jumps button { min-height:44px; padding:7px 14px; }
-  #hint { left:max(12px, env(safe-area-inset-left));
-    bottom:max(12px, env(safe-area-inset-bottom)); }
-  #tutorial { bottom:calc(60px + env(safe-area-inset-bottom)); }
+  #hint { left:max(12px, var(--sal));
+    bottom:max(12px, var(--sab)); }
+  #tutorial { bottom:calc(60px + var(--sab)); }
   #tutorialSkip { min-height:44px; padding:4px 14px; }
   #welcomeCollect { min-height:50px; }
-  #masterBanner { top:calc(46px + env(safe-area-inset-top)); }
-  #rotate { padding:max(24px, env(safe-area-inset-top))
-    max(24px, env(safe-area-inset-right))
-    max(24px, env(safe-area-inset-bottom))
-    max(24px, env(safe-area-inset-left)); }
+  #masterBanner { top:calc(46px + var(--sat)); }
+  #rotate { padding:max(24px, var(--sat))
+    max(24px, var(--sar))
+    max(24px, var(--sab))
+    max(24px, var(--sal)); }
   /* collection fold fix: compact trio rows so the boost line
      is visible without scrolling on a 390px-tall phone */
   .trioRow { padding:4px 3px; gap:1px; }
@@ -258,7 +257,7 @@
     color:#fff7e8; border-color:#a83a30; }
   /* lunch rush banner */
   #rushBanner { position:fixed; left:50%; z-index:9; display:none;
-    top:calc(92px + env(safe-area-inset-top));
+    top:calc(92px + var(--sat));
     transform:translateX(-50%); text-align:center; pointer-events:none;
     background:linear-gradient(180deg,#ffcf5e,#f29a2e); color:#5d3317;
     border:3px solid #a86a12; border-radius:18px; padding:7px 22px 8px;
@@ -276,8 +275,8 @@
   body.reduce-motion #panel { transition:none; }
   body.reduce-motion #hint { transition:none; }
   @media (max-height:380px) {
-    #metaBtns { top:calc(82px + env(safe-area-inset-top)); }
-    #rushBanner { top:calc(84px + env(safe-area-inset-top)); }
+    #metaBtns { top:calc(82px + var(--sat)); }
+    #rushBanner { top:calc(84px + var(--sat)); }
     #rushBanner .rTitle { font-size:18px; }
   }
 
@@ -300,18 +299,45 @@
   #cards { scrollbar-width:thin; }
   #cards::-webkit-scrollbar { width:6px; }
   #cards::-webkit-scrollbar-thumb { background:#c9851d; border-radius:3px; }
-  #rushBanner { top:calc(142px + env(safe-area-inset-top)); }
+  #rushBanner { top:calc(142px + var(--sat)); }
   .trioRole { font-size:11.5px; } .trioBoost,.pips { font-size:12px; }
   @media (max-width:720px) {
     #hint { font-size:11px; padding:6px 10px; }
     #metaBtns button { padding:7px 9px; font-size:11.5px; }
   }
+
+  /* ===== Auto-rotated portrait play =====
+     The whole stage (canvas + DOM UI) is laid out landscape and
+     rotated 90deg clockwise in a portrait viewport, so the game
+     is playable sideways without turning the phone first. DOM
+     hit-testing follows the transform natively; canvas pointer
+     coordinates are remapped in JS (stagePoint). Safe-area vars
+     are swapped in portrait because stage edges map to different
+     physical edges: stage top->physical right, right->bottom,
+     bottom->left, left->top. */
+  :root { --sat:env(safe-area-inset-top); --sar:env(safe-area-inset-right);
+          --sab:env(safe-area-inset-bottom); --sal:env(safe-area-inset-left); }
+  #stage { position:fixed; left:0; top:0; width:100vw; height:100vh;
+    width:100dvw; height:100dvh; overflow:hidden; }
+  #rotate { display:none !important; }
   @media (orientation:portrait) {
-    #topbar,#metaBtns,#jumps,#hint,#rushBanner { display:none !important; }
+    :root { --sat:env(safe-area-inset-right); --sar:env(safe-area-inset-bottom);
+            --sab:env(safe-area-inset-left); --sal:env(safe-area-inset-top); }
+    #stage { width:100vh; height:100vw; width:100dvh; height:100dvw;
+      left:50%; top:50%; transform:translate(-50%,-50%) rotate(90deg); }
+    /* vw-based widths must use the stage width (= viewport height) */
+    #panel { width:min(340px, 82vh); }
+    #tutorial { max-width:min(560px, 92vh); }
+    #welcome .wcard { max-width:min(380px, 90vh); }
+    #metaBtns { max-width:calc(100vh - 20px); }
+    /* undo the small-viewport rules that key off physical width */
+    #hint { font-size:13px; padding:7px 15px; }
+    #metaBtns button { padding:7px 13px; font-size:12.5px; }
   }
 </style>
 </head>
 <body>
+<div id="stage">
 <canvas id="game" role="img" aria-label="Restaurant building. Drag to look around, tap a gold bubble to upgrade."></canvas>
 
 <div id="topbar">
@@ -553,6 +579,7 @@
   <p>Grub Hall Tycoon is played in landscape, so you can see the whole building and slide between restaurants.</p>
 </div></div>
 
+</div>
 <script>
 "use strict";
 const MASTER_TEST = false; /* Step 5.5a master */
@@ -596,7 +623,20 @@ const STATION_COLS = [185, 490, 795];      // grill / sushi counter offsets
 
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
+const stageEl = document.getElementById("stage");
 let cssW = 0, cssH = 0, dpr = 1, viewW = 1000, viewH = VIEW_H, scale = 1;
+/* Portrait: the stage is CSS-rotated 90deg clockwise, so stage
+   (landscape) dimensions are the swapped viewport dimensions and
+   physical pointer points map back into stage coordinates. */
+function stageRotated() { return window.innerHeight > window.innerWidth; }
+function stagePoint(clientX, clientY) {
+  if (!stageRotated()) return { x: clientX, y: clientY };
+  return { x: cssW / 2 + (clientY - window.innerHeight / 2),
+           y: cssH / 2 - (clientX - window.innerWidth / 2) };
+}
+function stageDelta(dx, dy) {
+  return stageRotated() ? { x: dy, y: -dx } : { x: dx, y: dy };
+}
 
 const cam = { x: -34, y: 58, vx: 0, vy: 0 };
 let jumpTarget = null;
@@ -607,9 +647,12 @@ function clampCam() {
   cam.y = Math.max(-64, Math.min(Math.max(-64, WORLD.h - viewH + 16), cam.y));
 }
 function resize() {
-  dpr = Math.min(window.innerWidth > 1000 ? 1.5 : 2,
+  const centerX = cssW ? cam.x + viewW / 2 : null;
+  const centerY = cssH ? cam.y + viewH / 2 : null;
+  cssW = stageRotated() ? window.innerHeight : window.innerWidth;
+  cssH = stageRotated() ? window.innerWidth : window.innerHeight;
+  dpr = Math.min(cssW > 1000 ? 1.5 : 2,
                  window.devicePixelRatio || 1);
-  cssW = window.innerWidth; cssH = window.innerHeight;
   canvas.width = Math.round(cssW * dpr);
   canvas.height = Math.round(cssH * dpr);
   canvas.style.width = cssW + "px";
@@ -620,9 +663,12 @@ function resize() {
   if (viewW > 1600) { viewW = 1600; viewH = viewW / aspect; }
   if (viewW < 900)  { viewW = 900;  viewH = viewW / aspect; }
   scale = cssW / viewW;
+  if (centerX !== null) { cam.x = centerX - viewW / 2; cam.y = centerY - viewH / 2; }
   clampCam();
 }
 window.addEventListener("resize", resize);
+window.addEventListener("orientationchange", () => { resize(); setTimeout(resize, 60); setTimeout(resize, 300); });
+if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
 resize();
 
 /* ---------- camera input: drag (touch + mouse), wheel, keys ---------- */
@@ -636,7 +682,8 @@ setTimeout(hideHint, 9000);
 canvas.addEventListener("pointerdown", e => {
   dragging = true; dragMoved = 0; dragActive = false; jumpTarget = null;
   cam.vx = cam.vy = 0;
-  dragStartX = lastPX = e.clientX; dragStartY = lastPY = e.clientY;
+  const p0 = stagePoint(e.clientX, e.clientY);
+  dragStartX = lastPX = p0.x; dragStartY = lastPY = p0.y;
   dragStartT = lastT = performance.now();
   canvas.setPointerCapture(e.pointerId);
   canvas.classList.add("dragging");
@@ -645,17 +692,18 @@ canvas.addEventListener("pointermove", e => {
   if (!dragging) return;
   /* Step 11 phone feel: a 12px deadzone keeps finger taps from
      nudging the camera, while real drags still track 1:1. */
+  const pm = stagePoint(e.clientX, e.clientY);
   dragMoved = Math.max(dragMoved,
-    Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY));
+    Math.hypot(pm.x - dragStartX, pm.y - dragStartY));
   if (!dragActive && dragMoved < 12) return;
   if (!dragActive) {
     dragActive = true;
-    lastPX = e.clientX; lastPY = e.clientY; lastT = performance.now();
+    lastPX = pm.x; lastPY = pm.y; lastT = performance.now();
     hideHint();
     return;
   }
-  const dx = e.clientX - lastPX, dy = e.clientY - lastPY;
-  lastPX = e.clientX; lastPY = e.clientY;
+  const dx = pm.x - lastPX, dy = pm.y - lastPY;
+  lastPX = pm.x; lastPY = pm.y;
   const now = performance.now(), dt = Math.max(1, now - lastT); lastT = now;
   cam.x -= dx / scale; cam.y -= dy / scale;
   const vx = (-dx / scale) / dt * 16.7, vy = (-dy / scale) / dt * 16.7;
@@ -670,7 +718,7 @@ function endDrag(e) {
   // A tap (barely moved, not held) is not a drag.
   if (dragMoved < 12 && performance.now() - dragStartT < 600) {
     cam.vx = cam.vy = 0;
-    if (e && e.clientX !== undefined) handleTap(e.clientX, e.clientY);
+    if (e && e.clientX !== undefined) { const pt = stagePoint(e.clientX, e.clientY); handleTap(pt.x, pt.y); }
   }
 }
 function handleTap(clientX, clientY) {
@@ -794,8 +842,9 @@ canvas.addEventListener("pointerup", endDrag);
 canvas.addEventListener("pointercancel", endDrag);
 canvas.addEventListener("wheel", e => {
   e.preventDefault(); jumpTarget = null;
-  cam.x += (e.shiftKey ? e.deltaY : e.deltaX) / scale;
-  cam.y += (e.shiftKey ? 0 : e.deltaY) / scale;
+  const wd = stageDelta(e.deltaX, e.deltaY);
+  cam.x += (e.shiftKey ? wd.y : wd.x) / scale;
+  cam.y += (e.shiftKey ? 0 : wd.y) / scale;
   cam.vx = cam.vy = 0; clampCam(); hideHint();
 }, { passive: false });
 window.addEventListener("keydown", e => {
@@ -825,7 +874,7 @@ if (params.has("cam")) {
   if (isFinite(cy)) cam.y = cy;
   clampCam();
 }
-window.__step51cam = window.__step5cam = window.__step4cam = { cam, WORLD, clampCam, get view() { return { w: viewW, h: viewH }; } };
+window.__step51cam = window.__step5cam = window.__step4cam = { cam, WORLD, clampCam, stageRotated, stagePoint, get view() { return { w: viewW, h: viewH }; }, get css() { return { w: cssW, h: cssH }; } };
 
 /* ---------- drawing helpers (Step 5 art pass) ----------
    Simplified chibi, flat colors, thick clean outlines, chunky
@@ -6234,7 +6283,8 @@ const flyCoins = [];
 function spawnCoinFly(wx, wy, n) {
   if (settings().reduceMotion || flyCoins.length > 22) return;
   const wallet = moneyEl.parentElement.getBoundingClientRect();
-  const tx = wallet.left + wallet.width / 2, ty = wallet.top + wallet.height / 2;
+  const wp = stagePoint(wallet.left + wallet.width / 2, wallet.top + wallet.height / 2);
+  const tx = wp.x, ty = wp.y;
   const sx = (wx - cam.x) * scale, sy = (wy - cam.y) * scale;
   if (sx < -40 || sx > cssW + 40 || sy < -40 || sy > cssH + 40) return;
   const count = Math.min(3, n || 2);
@@ -9030,7 +9080,7 @@ function drawGumballReveal(t) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.fillStyle = "rgba(50,28,10,.45)";
   ctx.fillRect(0, 0, cssW, cssH);
-  const panelW = selectedTrack ? Math.min(326, cssW * 0.76) : 0;
+  const panelW = selectedTrack ? panelEl.offsetWidth : 0;
   const cx = (cssW - panelW) / 2, cy = cssH * 0.57;
   const ease = x => 1 - Math.pow(1 - x, 3);
   if (k < 0.34) {
